@@ -17,9 +17,11 @@
       <text class="job-card__headcount">招 {{ job.headcount }} 人</text>
     </view>
     <view class="job-card__meta">
-      <text class="job-card__meta-item">📅 {{ date }}</text>
-      <text class="job-card__meta-item">🕐 {{ job.workTimeText }}</text>
-      <text v-if="distance" class="job-card__meta-item job-card__meta-item--dist">📍 {{ distance }}</text>
+      <text class="job-card__meta-item">{{ date }}</text>
+      <text class="job-card__meta-sep">·</text>
+      <text class="job-card__meta-item">{{ job.workTimeText }}</text>
+      <text v-if="distance" class="job-card__meta-sep">·</text>
+      <text v-if="distance" class="job-card__meta-item job-card__meta-item--dist">{{ distance }}</text>
     </view>
     <view class="job-card__addr">
       <text>{{ job.addressText }}</text>
@@ -52,85 +54,94 @@ export default {
 @import '../styles/theme.less';
 
 .job-card {
-  padding: 28rpx;
-  margin-bottom: 20rpx;
+  padding: @sp-4;
+  margin-bottom: @sp-3;
 }
 
 .job-card__top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: @sp-2;
 }
 
 .job-card__type {
   display: flex;
   align-items: center;
-  gap: 10rpx;
+  gap: @sp-2;
+  min-width: 0;
 }
 
 .job-card__type-ico {
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 16rpx;
+  width: 56rpx; height: 56rpx;
+  border-radius: @r-sm;
   background: @brand-tint;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28rpx;
-  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.8), 0 6rpx 16rpx rgba(47, 107, 255, 0.12);
+  font-size: @fs-sub;
+  flex-shrink: 0;
 }
 
 .job-card__type-name {
-  font-size: 30rpx;
-  font-weight: 800;
+  font-size: @fs-title;
+  font-weight: @fw-heavy;
   color: @text;
 }
 
 .job-card__flags {
   display: flex;
-  gap: 10rpx;
+  gap: @sp-1;
+  flex-shrink: 0;
 }
 
 .job-card__mid {
   display: flex;
   align-items: baseline;
-  gap: 16rpx;
-  margin-top: 16rpx;
+  gap: @sp-2;
+  margin-top: @sp-2;
 }
 
 .job-card__wage {
-  font-size: 44rpx;
-  font-weight: 900;
+  font-size: @fs-wage;
+  font-weight: @fw-heavy;
   color: @accent;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 4rpx 16rpx rgba(255, 106, 43, 0.18);
 }
 
 .job-card__headcount {
-  font-size: 24rpx;
+  font-size: @fs-body;
   color: @text-3;
 }
 
 .job-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 20rpx;
-  margin-top: 14rpx;
+  align-items: center;
+  gap: @sp-1;
+  margin-top: @sp-2;
 }
 
 .job-card__meta-item {
-  font-size: 24rpx;
+  font-size: @fs-body;
   color: @text-2;
+}
+
+.job-card__meta-sep {
+  font-size: @fs-body;
+  color: @text-3;
 }
 
 .job-card__meta-item--dist {
   color: @brand;
-  font-weight: 700;
+  font-weight: @fw-bold;
 }
 
 .job-card__addr {
-  margin-top: 10rpx;
-  font-size: 24rpx;
+  margin-top: @sp-1;
+  padding-top: @sp-2;
+  border-top: 1rpx solid @line;
+  font-size: @fs-body;
   color: @text-3;
   overflow: hidden;
   text-overflow: ellipsis;

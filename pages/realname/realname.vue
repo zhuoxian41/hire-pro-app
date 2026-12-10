@@ -1,16 +1,16 @@
 <template>
-  <view class="page">
+  <view class="page zb-page">
     <view class="zb-card form">
-      <view class="form__item">
-        <text class="form__label">真实姓名</text>
+      <view class="form__item zb-field">
+        <text class="form__label zb-field__label">真实姓名</text>
         <input class="form__input" v-model="realName" placeholder="与身份证一致" placeholder-class="ph" />
       </view>
-      <view class="form__item">
-        <text class="form__label">身份证号</text>
+      <view class="form__item zb-field">
+        <text class="form__label zb-field__label">身份证号</text>
         <input class="form__input" v-model="idCard" placeholder="18 位身份证号" placeholder-class="ph" />
       </view>
-      <text class="notice">
-        🔒 身份证信息仅用于实名校验，加密存储；完成实名后即可一键拨号联系用工方。
+      <text class="notice zb-notice">
+        身份证信息仅用于实名校验，加密存储；完成实名后即可一键拨号联系用工方。
       </text>
       <button class="zb-btn zb-btn--primary submit" hover-class="hover-scale" :disabled="loading" @click="submit">
         {{ loading ? '提交中…' : '提交认证' }}
@@ -48,43 +48,28 @@ module.exports = {
 <style lang="less" scoped>
 @import '../../styles/theme.less';
 
-.page { padding: 24rpx; }
+.page { padding: @sp-page; }
 
-.form { padding: 40rpx 32rpx; }
-
-.form__item {
-  margin-bottom: 32rpx;
-}
-
-.form__label {
-  display: block;
-  font-size: 26rpx;
-  font-weight: 700;
-  color: @text-2;
-  margin-bottom: 14rpx;
-}
+.form { padding: @sp-5 @sp-4; }
 
 .form__input {
-  height: 96rpx;
-  padding: 0 28rpx;
-  border-radius: 20rpx;
+  height: @field-h;
+  padding: 0 @sp-3;
+  border-radius: @r-md;
   background: @bg-soft;
   border: 1rpx solid @line;
-  font-size: 30rpx;
+  font-size: @fs-sub;
+  color: @text;
+  box-sizing: border-box;
+  line-height: @field-h;
 }
 
 .ph { color: @text-3; }
 
-.notice {
-  display: block;
-  font-size: 22rpx;
-  color: @text-3;
-  line-height: 1.6;
-  margin-bottom: 32rpx;
-}
+.notice { margin-bottom: @sp-4; }
 
 .submit {
-  height: 96rpx;
-  font-size: 32rpx;
+  height: @btn-h;
+  font-size: @fs-title;
 }
 </style>

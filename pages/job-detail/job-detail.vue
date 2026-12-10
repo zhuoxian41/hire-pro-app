@@ -1,8 +1,7 @@
 <template>
-  <view class="page" v-if="job">
-    <!-- 状态带 -->
-    <view class="head">
-      <view class="head__ring" />
+  <view class="page zb-page" v-if="job">
+    <view class="head zb-hero">
+      <view class="zb-hero__ring" />
       <view class="head__body">
         <text class="head__type">{{ job.jobTypeName }}</text>
         <text class="head__wage">{{ wage }}</text>
@@ -16,8 +15,7 @@
       </view>
     </view>
 
-    <!-- 信息卡 -->
-    <view class="canvas">
+    <view class="canvas zb-canvas">
       <view class="zb-card info">
         <view class="info__row"><text class="info__label">用工性质</text><text class="info__val">{{ job.jobNatureLabel || (job.jobNature === 2 ? '兼职' : '全职') }}</text></view>
         <view class="info__row"><text class="info__label">工作日期</text><text class="info__val">{{ date }}</text></view>
@@ -27,22 +25,20 @@
         <view class="info__row"><text class="info__label">联系电话</text><text class="info__val">{{ job.contactPhoneMasked }}</text></view>
       </view>
 
-      <view class="disclaimer">
-        ⚠️ 免责声明：电话为发布者本人，平台仅提供信息撮合，不代招、不保证到岗，工资请与用工方自行结算。
+      <view class="disclaimer zb-notice">
+        免责声明：电话为发布者本人，平台仅提供信息撮合，不代招、不保证到岗，工资请与用工方自行结算。
       </view>
     </view>
 
-    <!-- 底部操作栏 -->
-    <view class="dock">
+    <view class="dock zb-dock">
       <view class="dock__report" hover-class="hover-dim" @click="openReport">
         <text>举报</text>
       </view>
       <button class="zb-btn zb-btn--primary dock__call" hover-class="hover-scale" @click="call">
-        ☎️ 电话联系
+        电话联系
       </button>
     </view>
 
-    <!-- 举报弹层 -->
     <view v-if="reportVisible" class="zb-mask" @click.self="reportVisible = false">
       <view class="zb-sheet">
         <view class="zb-sheet__handle" />
@@ -123,135 +119,102 @@ module.exports = {
 <style lang="less" scoped>
 @import '../../styles/theme.less';
 
-.page { min-height: 100vh; padding-bottom: 180rpx; }
+.page { padding-bottom: calc(180rpx + @safe-bottom); }
 
-.head {
-  position: relative;
-  overflow: hidden;
-  background: @grad-hero;
-  padding: 60rpx 40rpx 90rpx;
-  border-radius: 0 0 40rpx 40rpx;
-}
-.head__ring {
-  position: absolute;
-  width: 420rpx; height: 420rpx;
-  right: -140rpx; top: -120rpx;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 68%);
-}
+/* 详情页有原生导航栏，Hero 顶部留白比自定义导航页小 */
+.head { padding: @sp-6 @sp-5 @sp-9; }
+.head__body { position: relative; z-index: 1; }
 .head__type {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 28rpx;
-  font-weight: 600;
+  color: @on-brand;
+  font-size: @fs-sub;
+  font-weight: @fw-bold;
 }
 .head__wage {
   display: block;
-  margin-top: 12rpx;
-  color: #fff;
-  font-size: 64rpx;
-  font-weight: 900;
-  text-shadow: 0 6rpx 20rpx rgba(10, 16, 40, 0.35);
+  margin-top: @sp-2;
+  color: @surface;
+  font-size: @fs-hero;
+  font-weight: @fw-heavy;
 }
 .head__tags {
   display: flex;
-  gap: 12rpx;
-  margin-top: 20rpx;
+  gap: @sp-2;
+  margin-top: @sp-3;
 }
 
-.canvas {
-  margin: -60rpx 24rpx 0;
-  position: relative;
-  z-index: 2;
-}
-
-.info { padding: 16rpx 28rpx; }
+.info { padding: @sp-2 @sp-4; }
 .info__row {
   display: flex;
-  padding: 24rpx 0;
+  padding: @sp-3 0;
   border-bottom: 1rpx solid @line;
   &:last-child { border-bottom: none; }
 }
 .info__label {
   width: 160rpx;
-  font-size: 26rpx;
+  font-size: @fs-body;
   color: @text-3;
   flex-shrink: 0;
 }
 .info__val {
   flex: 1;
-  font-size: 28rpx;
-  font-weight: 600;
+  font-size: @fs-sub;
+  font-weight: @fw-bold;
   color: @text;
-  line-height: 1.5;
+  line-height: @lh-body;
 }
 
-.disclaimer {
-  margin-top: 20rpx;
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: rgba(255, 106, 43, 0.06);
-  border: 1rpx solid rgba(255, 106, 43, 0.15);
-  font-size: 22rpx;
-  color: @text-2;
-  line-height: 1.6;
-}
+.disclaimer { margin-top: @sp-3; }
 
-.dock {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 -8rpx 32rpx rgba(20, 34, 78, 0.08);
-}
 .dock__report {
   flex-shrink: 0;
-  padding: 20rpx 24rpx;
-  font-size: 26rpx;
+  min-height: @tap-min;
+  padding: 0 @sp-3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: @fs-body;
   color: @text-3;
 }
 .dock__call {
   flex: 1;
-  height: 96rpx;
-  font-size: 32rpx;
+  height: @btn-h;
+  font-size: @fs-title;
 }
 
 .sheet-title {
   display: block;
   text-align: center;
-  font-size: 32rpx;
-  font-weight: 800;
-  margin-bottom: 24rpx;
+  font-size: @fs-title;
+  font-weight: @fw-heavy;
+  color: @text;
+  margin-bottom: @sp-3;
 }
-
 .report-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 26rpx;
-  border-radius: 18rpx;
+  min-height: @tap-min;
+  padding: @sp-3;
+  border-radius: @r-md;
   background: @bg-soft;
-  margin-bottom: 14rpx;
-  font-size: 28rpx;
+  margin-bottom: @sp-2;
+  font-size: @fs-sub;
   color: @text;
   border: 2rpx solid transparent;
+  box-sizing: border-box;
 }
 .report-row--on {
   border-color: @brand;
   background: @brand-tint;
-  font-weight: 700;
+  font-weight: @fw-bold;
 }
 .report-check {
   color: @brand;
-  font-weight: 800;
+  font-weight: @fw-heavy;
 }
-
 .sheet-btn {
-  margin-top: 16rpx;
-  height: 92rpx;
-  font-size: 30rpx;
+  margin-top: @sp-2;
+  height: @btn-h;
+  font-size: @fs-title;
 }
 </style>

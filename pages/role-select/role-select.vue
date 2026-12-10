@@ -1,15 +1,15 @@
 <template>
-  <view class="page">
-    <view class="hero">
-      <view class="hero__ring" />
-      <view class="hero__body">
+  <view class="page zb-page">
+    <view class="hero zb-hero">
+      <view class="zb-hero__ring" />
+      <view class="zb-hero__body">
         <view class="hero__logo">直</view>
-        <text class="hero__title">欢迎使用直聘宝</text>
-        <text class="hero__sub">选择你的身份，开始使用</text>
+        <text class="zb-hero__title hero__title">欢迎使用直聘宝</text>
+        <text class="zb-hero__sub hero__sub">选择你的身份，开始使用</text>
       </view>
     </view>
 
-    <view class="canvas">
+    <view class="canvas zb-canvas">
       <view
         v-for="r in roles"
         :key="r.value"
@@ -67,100 +67,70 @@ module.exports = {
 <style lang="less" scoped>
 @import '../../styles/theme.less';
 
-.page { min-height: 100vh; }
+.hero { text-align: center; }
 
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: @grad-hero;
-  padding: 150rpx 40rpx 110rpx;
-  border-radius: 0 0 44rpx 44rpx;
-  text-align: center;
-}
-.hero__ring {
-  position: absolute;
-  width: 460rpx; height: 460rpx;
-  right: -160rpx; top: -180rpx;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 68%);
-}
 .hero__logo {
   width: 140rpx; height: 140rpx;
-  margin: 0 auto;
-  border-radius: 36rpx;
+  margin: 0 auto @sp-3;
+  border-radius: @r-xl;
   background: rgba(255, 255, 255, 0.92);
   color: @brand-dark;
-  font-size: 68rpx;
-  font-weight: 900;
+  font-size: @fs-hero;
+  font-weight: @fw-heavy;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 16rpx 40rpx rgba(10, 16, 40, 0.3);
 }
-.hero__title {
-  display: block;
-  margin-top: 28rpx;
-  color: #fff;
-  font-size: 42rpx;
-  font-weight: 900;
-  text-shadow: 0 4rpx 16rpx rgba(10, 16, 40, 0.3);
-}
-.hero__sub {
-  display: block;
-  margin-top: 12rpx;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 26rpx;
-}
-
-.canvas {
-  margin: -70rpx 24rpx 0;
-  position: relative;
-  z-index: 2;
-}
+.hero__title { margin-top: @sp-3; }
+.hero__sub { margin-top: @sp-1; }
 
 .role-card {
   display: flex;
   align-items: center;
-  gap: 24rpx;
-  padding: 32rpx;
-  margin-bottom: 24rpx;
+  gap: @sp-3;
+  min-height: @tap-min;
+  padding: @sp-4;
+  margin-bottom: @sp-3;
   border: 2rpx solid transparent;
+  box-sizing: border-box;
 }
 .role-card--on {
   border-color: @brand;
-  background: linear-gradient(135deg, @brand-tint 0%, #fff 70%);
+  background: linear-gradient(135deg, @brand-tint 0%, @surface 70%);
   box-shadow: inset 4rpx 0 0 @brand, @shadow-card;
 }
 .role-card__ico {
   width: 92rpx; height: 92rpx;
-  border-radius: 26rpx;
+  border-radius: @r-lg;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 44rpx;
-  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
+  font-size: @fs-h1;
+  flex-shrink: 0;
 }
-.role-card__ico--worker { background: @brand-tint; box-shadow: inset 0 1rpx 0 rgba(255,255,255,0.8), 0 8rpx 20rpx rgba(47,107,255,0.15); }
-.role-card__ico--boss { background: @accent-tint; box-shadow: inset 0 1rpx 0 rgba(255,255,255,0.8), 0 8rpx 20rpx rgba(255,106,43,0.15); }
-.role-card__text { flex: 1; }
-.role-card__title { display: block; font-size: 32rpx; font-weight: 800; color: @text; }
-.role-card__desc { display: block; margin-top: 6rpx; font-size: 24rpx; color: @text-3; }
+.role-card__ico--worker { background: @brand-tint; }
+.role-card__ico--boss { background: @accent-tint; }
+.role-card__text { flex: 1; min-width: 0; }
+.role-card__title { display: block; font-size: @fs-title; font-weight: @fw-heavy; color: @text; }
+.role-card__desc { display: block; margin-top: @sp-1; font-size: @fs-body; color: @text-3; }
 .role-card__check {
   width: 48rpx; height: 48rpx;
   border-radius: 50%;
   background: @grad-cta;
-  color: #fff;
-  font-size: 26rpx;
-  font-weight: 800;
+  color: @surface;
+  font-size: @fs-body;
+  font-weight: @fw-heavy;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 20rpx rgba(47, 107, 255, 0.35);
+  box-shadow: @shadow-brand;
+  flex-shrink: 0;
 }
 
 .confirm {
-  margin-top: 24rpx;
-  height: 100rpx;
-  font-size: 32rpx;
+  margin-top: @sp-3;
+  height: @btn-h;
+  font-size: @fs-title;
 }
 </style>

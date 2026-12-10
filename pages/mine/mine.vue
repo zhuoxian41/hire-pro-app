@@ -1,9 +1,8 @@
 <template>
-  <view class="page">
-    <!-- Hero -->
-    <view class="hero">
-      <view class="hero__ring" />
-      <view class="hero__body">
+  <view class="page zb-page">
+    <view class="hero zb-hero">
+      <view class="zb-hero__ring" />
+      <view class="zb-hero__body">
         <view class="hero__row">
           <view class="hero__avatar">{{ avatarChar }}</view>
           <view class="hero__info">
@@ -19,21 +18,21 @@
       </view>
     </view>
 
-    <view class="canvas">
+    <view class="canvas zb-canvas">
       <view class="zb-card menu zb-rise">
-        <view class="menu__item" hover-class="hover-highlight" @click="goRealname">
+        <view class="menu__item zb-cell" hover-class="hover-highlight" @click="goRealname">
           <text class="menu__ico">🪪</text>
           <text class="menu__label">实名认证</text>
           <text class="menu__val">{{ user.realNameStatus === 1 ? '已认证' : '去认证' }}</text>
           <text class="menu__ar">›</text>
         </view>
-        <view class="menu__item" hover-class="hover-highlight" @click="goBoss">
+        <view class="menu__item zb-cell" hover-class="hover-highlight" @click="goBoss">
           <text class="menu__ico">📣</text>
           <text class="menu__label">切换到老板端</text>
           <text class="menu__val">发工单 / 招人</text>
           <text class="menu__ar">›</text>
         </view>
-        <view class="menu__item" hover-class="hover-highlight" @click="showAgreement">
+        <view class="menu__item zb-cell" hover-class="hover-highlight" @click="showAgreement">
           <text class="menu__ico">📄</text>
           <text class="menu__label">用户协议与免责声明</text>
           <text class="menu__ar">›</text>
@@ -97,100 +96,71 @@ module.exports = {
 <style lang="less" scoped>
 @import '../../styles/theme.less';
 
-.page { min-height: 100vh; padding-bottom: 60rpx; }
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: @grad-hero;
-  padding: 150rpx 40rpx 90rpx;
-  border-radius: 0 0 44rpx 44rpx;
-}
-.hero__ring {
-  position: absolute;
-  width: 460rpx; height: 460rpx;
-  right: -160rpx; bottom: -200rpx;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 68%);
-}
-.hero__row { display: flex; align-items: center; gap: 24rpx; }
+.hero__row { display: flex; align-items: center; gap: @sp-3; }
 .hero__avatar {
   width: 120rpx; height: 120rpx;
-  border-radius: 36rpx;
+  border-radius: @r-xl;
   background: rgba(255, 255, 255, 0.92);
   color: @brand-dark;
-  font-size: 52rpx;
-  font-weight: 900;
+  font-size: @fs-h1;
+  font-weight: @fw-heavy;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 12rpx 32rpx rgba(10, 16, 40, 0.3);
+  flex-shrink: 0;
 }
+.hero__info { min-width: 0; }
 .hero__name {
-  color: #fff;
-  font-size: 38rpx;
-  font-weight: 900;
-  text-shadow: 0 4rpx 12rpx rgba(10, 16, 40, 0.3);
+  color: @surface;
+  font-size: @fs-h2;
+  font-weight: @fw-heavy;
 }
-.hero__badges { margin-top: 12rpx; }
+.hero__badges { margin-top: @sp-2; }
 .hero__badge {
   display: inline-block;
-  padding: 6rpx 20rpx;
-  border-radius: 999rpx;
-  font-size: 20rpx;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+  padding: 6rpx @sp-2;
+  border-radius: @r-pill;
+  font-size: @fs-caption;
+  font-weight: @fw-bold;
+  color: @on-brand;
   background: rgba(255, 255, 255, 0.16);
 }
 .hero__badge--ok {
-  color: #fff;
-  background: linear-gradient(135deg, #34d399, #16a34a);
+  color: @surface;
+  background: @grad-ok;
 }
 .hero__sub {
   display: block;
-  margin-top: 24rpx;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 24rpx;
+  margin-top: @sp-3;
+  color: @on-brand;
+  font-size: @fs-body;
 }
 
-.canvas {
-  margin: -56rpx 24rpx 0;
-  position: relative;
-  z-index: 2;
-}
-
-.menu { padding: 8rpx 28rpx; }
-.menu__item {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  padding: 32rpx 0;
-  border-bottom: 1rpx solid @line;
-  &:last-child { border-bottom: none; }
-}
+.menu { padding: @sp-1 @sp-4; }
 .menu__ico {
   width: 64rpx; height: 64rpx;
-  border-radius: 18rpx;
+  border-radius: @r-sm;
   background: @brand-tint;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30rpx;
-  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.8), 0 6rpx 16rpx rgba(47, 107, 255, 0.12);
+  font-size: @fs-title;
+  flex-shrink: 0;
 }
 .menu__label {
   flex: 1;
-  font-size: 30rpx;
-  font-weight: 600;
+  font-size: @fs-sub;
+  font-weight: @fw-bold;
   color: @text;
 }
-.menu__val { font-size: 24rpx; color: @text-3; }
-.menu__ar { font-size: 32rpx; color: @text-3; font-weight: 300; }
+.menu__val { font-size: @fs-body; color: @text-3; }
+.menu__ar { font-size: @fs-title; color: @text-3; font-weight: @fw-normal; }
 
 .logout {
   width: 100%;
-  height: 96rpx;
-  margin-top: 32rpx;
-  font-size: 30rpx;
+  height: @btn-h;
+  margin-top: @sp-4;
+  font-size: @fs-title;
 }
 </style>

@@ -1,7 +1,5 @@
 <template>
   <view class="login-page">
-    <view class="blob blob--1" />
-    <view class="blob blob--2" />
     <view class="login-card zb-card zb-rise">
       <view class="logo">直</view>
       <text class="title">直聘宝</text>
@@ -10,7 +8,7 @@
       <button class="zb-btn zb-btn--primary wx-btn" hover-class="hover-scale" :disabled="loading" @click="wxLogin">
         {{ loading ? '登录中…' : '微信一键登录' }}
       </button>
-      <text class="tip">登录即代表同意《用户协议》与《隐私政策》</text>
+      <text class="tip zb-hint">登录即代表同意《用户协议》与《隐私政策》</text>
     </view>
   </view>
 </template>
@@ -63,30 +61,13 @@ module.exports = {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.blob--1 {
-  width: 500rpx; height: 500rpx;
-  top: -160rpx; right: -140rpx;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
-}
-.blob--2 {
-  width: 380rpx; height: 380rpx;
-  bottom: -120rpx; left: -100rpx;
-  background: radial-gradient(circle, rgba(157, 186, 255, 0.28) 0%, transparent 70%);
+  padding: @sp-6;
+  box-sizing: border-box;
 }
 
 .login-card {
   width: 100%;
-  padding: 72rpx 48rpx 56rpx;
+  padding: @sp-9 @sp-5 @sp-7;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -94,40 +75,39 @@ module.exports = {
 
 .logo {
   width: 128rpx; height: 128rpx;
-  border-radius: 32rpx;
+  border-radius: @r-xl;
   background: @grad-cta;
-  color: #fff;
-  font-size: 64rpx;
-  font-weight: 900;
+  color: @surface;
+  font-size: @fs-hero;
+  font-weight: @fw-heavy;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.3), 0 16rpx 40rpx rgba(47, 107, 255, 0.4);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.3), @shadow-brand;
 }
 
 .title {
-  margin-top: 28rpx;
-  font-size: 40rpx;
-  font-weight: 900;
+  margin-top: @sp-4;
+  font-size: @fs-h1;
+  font-weight: @fw-heavy;
   color: @text;
 }
 
 .subtitle {
-  margin-top: 10rpx;
-  font-size: 26rpx;
+  margin-top: @sp-1;
+  font-size: @fs-body;
   color: @text-3;
 }
 
 .wx-btn {
   width: 100%;
-  height: 100rpx;
-  margin-top: 64rpx;
-  font-size: 32rpx;
+  height: @btn-h;
+  margin-top: @sp-8;
+  font-size: @fs-title;
 }
 
 .tip {
-  margin-top: 24rpx;
-  font-size: 22rpx;
-  color: @text-3;
+  margin-top: @sp-3;
+  text-align: center;
 }
 </style>
