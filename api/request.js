@@ -41,8 +41,21 @@ function request(options) {
   })
 }
 
+// GET 查询参数清理：uni.request 会把 JS 的 null 拼成字符串 "null"，
+// 后端 Integer/Double 绑定会抛 NumberFormatException，因此空值一律不发。
+function cleanGet(data) {
+  if (!data || typeof data !== 'object') return data
+  var out = {}
+  Object.keys(data).forEach(function (k) {
+    var v = data[k]
+    if (v === null || v === undefined || v === '') return
+    out[k] = v
+  })
+  return out
+}
+
 function get(url, data) {
-  return request({ url: url, method: 'GET', data: data })
+  return request({ url: url, method: 'GET', data: cleanGet(data) })
 }
 
 function post(url, data) {
