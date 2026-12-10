@@ -49,8 +49,8 @@
           <view class="zb-empty__line" />
           <view class="zb-empty__line zb-empty__line--short" />
         </view>
-        <text class="zb-empty__title">当前城市暂无招募中工单</text>
-        <text class="zb-empty__desc">换个城市，或稍后再来看看</text>
+        <text class="zb-empty__title">{{ loadError ? '工单加载失败' : '当前城市暂无招募中工单' }}</text>
+        <text class="zb-empty__desc">{{ loadError ? '下拉刷新重试，或确认后端 8090 已启动' : '换个城市，或稍后再来看看' }}</text>
       </view>
 
       <view v-if="loading" class="zb-loading">
@@ -85,12 +85,17 @@ module.exports = {
       pageSize: 20,
       total: 0,
       loading: false,
-      finished: false
+      finished: false,
+      loadError: false
     }
   },
   onShow: function () {
+    // 首次进入：拉城市/工种字典（内部会触发一次列表加载）
+    // 再次进入（从详情/发单页返回）：直接刷列表，避免看到旧数据
     if (!this.cityName) {
       this.loadDict()
+    } else {
+      this.reload()
     }
   },
   onPullDownRefresh: function () {
@@ -149,6 +154,7 @@ module.exports = {
     loadPage: function () {
       var self = this
       this.loading = true
+      this.loadError = false
       var params = Object.assign({}, this.filter, {
         pageNum: this.pageNum,
         pageSize: this.pageSize
@@ -158,10 +164,12 @@ module.exports = {
         self.total = data.total
         self.finished = self.jobs.length >= data.total
         self.loading = false
+        uni.stopPullDownRefresh()
       }).catch(function () {
         self.loading = false
+        self.loadError = true
+        uni.stopPullDownRefresh()
       })
-      uni.stopPullDownRefresh()
     },
     goDetail: function (job) {
       uni.navigateTo({ url: '/pages/job-detail/job-detail?id=' + job.id })
