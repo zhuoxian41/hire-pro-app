@@ -69,9 +69,9 @@ module.exports = {
       cityName: '',
       jobTypes: [],
       jobs: [],
-      filter: { jobType: '', cityCode: '', jobNature: '' },
+      filter: { jobType: '', cityCode: '', jobNature: null },
       natureOptions: [
-        { value: '', label: '全部' },
+        { value: null, label: '全部' },
         { value: 1, label: '全职' },
         { value: 2, label: '兼职' }
       ],
@@ -112,7 +112,8 @@ module.exports = {
       this.reload()
     },
     setNature: function (value) {
-      this.filter.jobNature = this.filter.jobNature === value ? '' : value
+      // 再次点击“全部”时回到 null（不传该筛选），空串会让后端 Integer 绑定失败
+      this.filter.jobNature = this.filter.jobNature === value ? null : value
       this.reload()
     },
     pickCity: function () {

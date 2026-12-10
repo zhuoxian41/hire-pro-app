@@ -1,14 +1,16 @@
 {
     "name" : "hire-pro-app",
-    "appid" : "__UNI__HIREPRO001",
+    "appid" : "__UNI__4D44FBC",
     "description" : "同城日结工单，打开就刷，合适直接打电话",
     "versionName" : "1.0.0",
     "versionCode" : "100",
     "transformPx" : false,
     "vueVersion" : "2",
-    "uniStatistics" : { "enable" : false },
+    "uniStatistics" : {
+        "enable" : false
+    },
     "mp-weixin" : {
-        "appid" : "",
+        "appid" : "wx24fa2ae1a5a39319",
         "projectname" : "hire-pro-app",
         "setting" : {
             "urlCheck" : false,

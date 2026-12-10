@@ -5,16 +5,8 @@ import './styles/interaction.less'
 
 export default {
   onLaunch: function () {
-    // 静默登录检查：无 token 时进入登录页（除白名单页面）
-    var token = uni.getStorageSync('zhibao-token')
-    if (!token) {
-      var pages = getCurrentPages()
-      var route = pages.length ? pages[pages.length - 1].route : ''
-      var whitelist = ['pages/login/login', 'pages/index/index', 'pages/job-detail/job-detail']
-      if (whitelist.indexOf(route) === -1) {
-        uni.navigateTo({ url: '/pages/login/login' })
-      }
-    }
+    // 首页工单列表 / 详情允许匿名浏览，不做全局跳转拦截。
+    // 需要登录的操作（拨号、发单、我的）由 api/request.js 收到 40101 时引导登录。
   }
 }
 </script>

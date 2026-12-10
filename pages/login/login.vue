@@ -37,7 +37,8 @@ module.exports = {
             if (!data.userInfo.role) {
               uni.reLaunch({ url: '/pages/role-select/role-select' })
             } else {
-              uni.switchTab({ url: '/pages/index/index' })
+              // 项目未配置 tabBar，switchTab 会静默失败，必须用 reLaunch
+              uni.reLaunch({ url: '/pages/index/index' })
             }
           }).catch(function () {
             self.loading = false
